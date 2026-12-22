@@ -18,6 +18,9 @@ data class MapTransport(
  * by the `# Origin Destination ...` header, which each file orders differently. Only the
  * columns a click needs are read. The cache importer replaces loc IDs and skill names with
  * gamevals. Item, quest and var conditions remain metadata for the transport fallback.
+ *
+ * Rows that start or end in the player-owned house room templates are left out: those map squares
+ * are only copied into each player's own house and are never a place to stand.
  */
 object MapTransports {
     fun parse(
@@ -37,6 +40,7 @@ object MapTransports {
             val cells = line.split('\t')
             val from = coords(cells.getOrNull(origin)) ?: return@mapNotNull null
             val to = coords(cells.getOrNull(destination)) ?: return@mapNotNull null
+            if (inHouseTemplates(from) || inHouseTemplates(to)) return@mapNotNull null
             val words = cells.getOrNull(menu)?.trim()?.split(' ')?.filter { it.isNotEmpty() }.orEmpty()
             if (words.size < 2) return@mapNotNull null
             val loc = words.last()
@@ -58,6 +62,10 @@ object MapTransports {
         rows.filter { it.origin.level == standing.level }
             .minByOrNull { distance(it.origin, standing) }
             ?: rows.minByOrNull { distance(it.origin, standing) }
+
+    /** The house room templates, map squares 29,110 and 30,110. */
+    fun inHouseTemplates(coords: CoordGrid): Boolean =
+        coords.x in 1856 until 1984 && coords.z in 7040 until 7104
 
     private fun coords(cell: String?): CoordGrid? {
         val parts = cell?.trim()?.split(' ')?.mapNotNull { it.toIntOrNull() } ?: return null

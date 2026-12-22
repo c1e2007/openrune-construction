@@ -15,6 +15,7 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
+import org.rsmod.api.player.hook.HouseTeleportHook
 import org.rsmod.api.player.hook.PlayerTeleportValidator
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.ChatType
@@ -40,6 +41,7 @@ constructor(
     private val teleportValidator: PlayerTeleportValidator,
     private val areaChecker: AreaChecker,
     private val config: ServerConfig,
+    private val houseHooks: Set<@JvmSuppressWildcards HouseTeleportHook>,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         for (teleport in SpellTeleport.entries) {
@@ -73,7 +75,13 @@ constructor(
         }
 
         val option = teleport.option(op)
-        val destination = teleport.destination(spell, option)
+        val inside = teleport == SpellTeleport.TeleportToHouse && op != IfButtonOp.Op2
+        val destination =
+            if (teleport == SpellTeleport.TeleportToHouse) {
+                houseHooks.firstOrNull()?.outside(player)
+            } else {
+                teleport.destination(spell, option)
+            }
         if (destination == null) {
             mes(option.missingDestinationMessage)
             return
@@ -98,7 +106,7 @@ constructor(
         spotanim(style.spotanim, height = style.spotanimHeight)
         soundSynth(TeleportSound)
         clearQueue(TeleportQueue)
-        queue(TeleportQueue, TeleportDelay, PendingSpellTeleport(teleport, destination.packed))
+        queue(TeleportQueue, TeleportDelay, PendingSpellTeleport(teleport, destination.packed, inside))
     }
 
     private fun ProtectedAccess.processQueuedTeleport(task: PendingSpellTeleport) {
@@ -106,7 +114,14 @@ constructor(
         if (!canTeleport()) {
             return
         }
-        telejump(landingSquare(CoordGrid(task.destination), task.teleport.landingRadius))
+        val house = houseHooks.firstOrNull()
+        if (task.inside && house != null) {
+            if (!house.inside(player)) {
+                telejump(CoordGrid(task.destination))
+            }
+        } else {
+            telejump(landingSquare(CoordGrid(task.destination), task.teleport.landingRadius))
+        }
         val endAnim = task.teleport.style.endAnim
         if (endAnim != null) anim(endAnim) else resetAnim()
         statAdvance("stat.magic", spell.castXp)
@@ -249,6 +264,7 @@ constructor(
     private data class PendingSpellTeleport(
         val teleport: SpellTeleport,
         val destination: Int,
+        val inside: Boolean = false,
     )
 
     private data class PendingHomeTeleport(

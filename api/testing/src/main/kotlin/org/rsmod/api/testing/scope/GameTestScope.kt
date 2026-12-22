@@ -57,6 +57,8 @@ import org.rsmod.api.player.hit.modifier.StandardPlayerHitModifier
 import org.rsmod.api.player.hit.processor.DamageOnlyPlayerHitProcessor
 import org.rsmod.api.player.hit.processor.InstantPlayerHitProcessor
 import org.rsmod.api.player.hook.HeldEquipValidateHook
+import org.rsmod.api.player.hook.HouseAltarHook
+import org.rsmod.api.player.hook.HouseTeleportHook
 import org.rsmod.api.player.hook.PlayerGroundItemDropHook
 import org.rsmod.api.player.hook.PlayerInvUpdateHook
 import org.rsmod.api.player.hook.PlayerLocOpHook
@@ -918,6 +920,8 @@ constructor(
             Multibinder.newSetBinder(binder(), PlayerNpcOpHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerLocOpHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerTeleportValidateHook::class.java)
+            Multibinder.newSetBinder(binder(), HouseTeleportHook::class.java)
+            Multibinder.newSetBinder(binder(), HouseAltarHook::class.java)
             Multibinder.newSetBinder(binder(), HeldEquipValidateHook::class.java)
             bind(NpcHitModifier::class.java).to(StandardNpcHitModifier::class.java)
             bind(PlayerHitModifier::class.java).to(StandardPlayerHitModifier::class.java)

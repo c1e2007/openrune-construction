@@ -5,6 +5,7 @@ import org.rsmod.api.player.events.interact.LocUEvents
 import org.rsmod.api.player.events.prayer.PrayerSkillAction
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
+import org.rsmod.api.player.hook.HouseAltarHook
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.repo.world.WorldRepository
@@ -18,6 +19,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 class GildedAltarEvents @Inject constructor(
     private val worldRepo: WorldRepository,
+    private val houseAltars: Set<@JvmSuppressWildcards HouseAltarHook>,
 ) : PluginScript() {
 
     override fun ScriptContext.startup() {
@@ -25,7 +27,7 @@ class GildedAltarEvents @Inject constructor(
 
         bones.forEach { row ->
             registerAltar("loc.chaosaltar", row, chaos = true)
-            GILDED_ALTARS.forEach { altar ->
+            HOUSE_ALTARS.forEach { altar ->
                 registerAltar(altar, row, chaos = false)
             }
         }
@@ -80,8 +82,7 @@ class GildedAltarEvents @Inject constructor(
             return
         }
 
-        // TODO: Lit incense burners raise this to 3.0 (one) or 3.5 (two).
-        val xp = task.row.exp * if (task.chaos) 3.5 else 2.5
+        val xp = task.row.exp * multiplier(task)
         statAdvance("stat.prayer", xp)
         val offered = PrayerSkillAction.Offered(task.row.item.internalName, 1, xp)
         publish(SkillingActionCompleteEvent(player, SkillingActionContext.Prayer(offered)))
@@ -94,6 +95,18 @@ class GildedAltarEvents @Inject constructor(
         if (!consume) {
             mes("The Dark Lord spares your sacrifice, but rewards you for your efforts.")
         }
+    }
+
+    /**
+     * The chaos altar gives three and a half times the burying experience. A house altar gives what
+     * its tier and lit incense burners make it, which Construction works out.
+     * https://oldschool.runescape.wiki/w/Chapel#Altar
+     */
+    private fun multiplier(task: SacrificeTask): Double {
+        if (task.chaos) {
+            return CHAOS_MULTIPLIER
+        }
+        return houseAltars.firstNotNullOfOrNull { it.multiplier(task.altar) } ?: CHAOS_MULTIPLIER
     }
 
     private fun ProtectedAccess.canSacrifice(task: SacrificeTask): Boolean {
@@ -120,10 +133,12 @@ class GildedAltarEvents @Inject constructor(
     )
 
     private companion object {
-        val GILDED_ALTARS = listOf(
-            "loc.poh_altar_saradomin_7",
-            "loc.poh_altar_zamorak_7",
-            "loc.poh_altar_gnomechild_7",
-        )
+        const val CHAOS_MULTIPLIER = 3.5
+
+        /** Every house altar: the seven tiers of each god's. */
+        val HOUSE_ALTARS =
+            listOf("saradomin", "zamorak", "guthix", "gnomechild").flatMap { god ->
+                (1..7).map { tier -> "loc.poh_altar_${god}_$tier" }
+            }
     }
 }

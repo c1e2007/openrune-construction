@@ -22,14 +22,10 @@ class FaladorTownsfolkScript @Inject constructor(private val objRepo: ObjReposit
         onOpNpc1("npc.wyson") { startDialogue(it.npc) { wyson() } }
         onOpNpc1("npc.pmod_town_crier_falador") { startDialogue(it.npc) { townCrier() } }
         onOpNpc1("npc.aluft_gnome_diplomat_falador") { startDialogue(it.npc) { spanfipple() } }
-        onOpNpc1("npc.falador_man4") { startDialogue(it.npc) { norman() } }
         onOpNpc1("npc.falador_man1") { startDialogue(it.npc) { drunkenMan() } }
         onOpNpc1("npc.falador_woman") { startDialogue(it.npc) { cecilia() } }
         onOpNpc1("npc.falador_workman_fat") { startDialogue(it.npc) { workman() } }
         onOpNpc1("npc.falador_workman_young") { startDialogue(it.npc) { apprenticeWorkman() } }
-        for (client in MAHOGANY_HOMES_CLIENTS) {
-            onOpNpc1(client) { startDialogue(it.npc) { mahoganyHomesClient() } }
-        }
     }
 
     private suspend fun Dialogue.sirTiffy() {
@@ -466,57 +462,6 @@ class FaladorTownsfolkScript @Inject constructor(private val objRepo: ObjReposit
         chatNpc(angry, "Bah, humans have no sense of style...")
     }
 
-    private suspend fun Dialogue.norman() {
-        chatPlayer(happy, "Hello.")
-        chatNpc(worried, "Quickly, tell me - is it still there?")
-        chatPlayer(confused, "Is what still where?")
-        chatNpc(
-            worried,
-            "The THING, the THING! It was just outside my house! Has it gone away yet? Or is it still " +
-                "lurking out there, waiting for me to go outside?",
-        )
-        chatPlayer(
-            neutral,
-            "I didn't see any THING out there, just a couple of guards. What did it look like?",
-        )
-        chatNpc(
-            worried,
-            "Ohhhh, it was HORRIBLE! It was an enormous THING, with TEETH and EYES and... and... and " +
-                "THINGS!",
-        )
-        chatPlayer(confused, "Um... would you care to be more specific?")
-        chatNpc(worried, "I can't. I only saw it in the dark.")
-        chatPlayer(confused, "You only saw this THING in the dark?")
-        chatNpc(
-            worried,
-            "I was sleeping peacefully one night, when suddenly I woke up and saw it through the " +
-                "window. It was LOOKING at me! I haven't dared go out since then. It's had me trapped in " +
-                "here for days! I've packed my",
-        )
-        chatNpc(
-            worried,
-            "bags so I can escape, but the THING's still out there waiting for me to come out! If I " +
-                "have to stay in here much longer I'll go mad! MAD!! MAD!!!",
-        )
-        chatPlayer(
-            neutral,
-            "There's no THING outside. Just come out and get some fresh air before you go funny in the " +
-                "head.",
-        )
-        chatNpc(shocked, "You want me to go outside?")
-        chatPlayer(neutral, "I think you might just have dreamed about the THING.")
-        chatNpc(shocked, "You want me to believe that it's not real?")
-        chatPlayer(neutral, "Please come outside!")
-        chatNpc(
-            angry,
-            "No! No! I know what you are! You're in league with the THING! It keeps sending people in " +
-                "here to trick me into going outside! They keep stealing from me too! GO AWAY!",
-        )
-        chatPlayer(shocked, "I'm not trying to trick you!")
-        chatNpc(angry, "Get thee gone, trickster!")
-        chatPlayer(bored, "Sheesh...")
-    }
-
     private suspend fun Dialogue.drunkenMan() {
         chatPlayer(happy, "Hello.")
         chatNpc(drunk, "... whassup?")
@@ -569,18 +514,11 @@ class FaladorTownsfolkScript @Inject constructor(private val objRepo: ObjReposit
         chatPlayer(neutral, "Ok, bye.")
     }
 
-    private suspend fun Dialogue.mahoganyHomesClient() {
-        chatNpc(neutral, "Please excuse me, I'm rather busy.")
-    }
-
     private companion object {
         const val SEQ_DANCE = "seq.emote_dance"
         const val SEQ_CHEER = "seq.emote_cheer"
         const val SEQ_BOW = "seq.emote_bow"
         const val DANCE_CYCLES = 5
         const val CHEER_CYCLES = 3
-
-        val MAHOGANY_HOMES_CLIENTS =
-            listOf("npc.con_contract_client_4", "npc.con_contract_client_5")
     }
 }

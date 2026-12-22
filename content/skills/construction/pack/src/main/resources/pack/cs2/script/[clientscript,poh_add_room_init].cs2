@@ -1,0 +1,45 @@
+[clientscript,poh_add_room_init](component $list, component $scrollbar)
+// The official room list without the League Hall, which this server has no leagues for.
+cc_deleteall($list);
+def_int $room = 0;
+while ($room <= 29) {
+    cc_create($list, ^iftype_rectangle, $room);
+    cc_sethide(true);
+    $room = calc($room + 1);
+}
+if_sethide(true, poh_add_room:leaguehall);
+def_int $y = 5;
+$y = ~poh_add_room_initbutton($y, 1, "Parlour", 1);
+$y = ~poh_add_room_initbutton($y, 2, "Garden", 1);
+$y = ~poh_add_room_initbutton($y, 3, "Kitchen", 5);
+$y = ~poh_add_room_initbutton($y, 4, "Dining room", 10);
+$y = ~poh_add_room_initbutton($y, 12, "Workshop", 15);
+$y = ~poh_add_room_initbutton($y, 5, "Bedroom", 20);
+$y = ~poh_add_room_initbutton($y, 7, "Hall - Skill trophies", 25);
+$y = ~poh_add_room_initbutton($y, 6, "Games room", 30);
+$y = ~poh_add_room_initbutton($y, 22, "Combat room", 32);
+$y = ~poh_add_room_initbutton($y, 9, "Hall - Quest trophies", 35);
+$y = ~poh_add_room_initbutton($y, 25, "Menagerie (outdoors)", 37);
+$y = ~poh_add_room_initbutton($y, 24, "Menagerie (indoors)", 37);
+$y = ~poh_add_room_initbutton($y, 13, "Study", 40);
+$y = ~poh_add_room_initbutton($y, 23, "Costume room", 42);
+$y = ~poh_add_room_initbutton($y, 11, "Chapel", 45);
+$y = ~poh_add_room_initbutton($y, 14, "Portal chamber", 50);
+$y = ~poh_add_room_initbutton($y, 21, "Formal garden", 55);
+$y = ~poh_add_room_initbutton($y, 15, "Throne room", 60);
+$y = ~poh_add_room_initbutton($y, 16, "Oubliette", 65);
+$y = ~poh_add_room_initbutton($y, 26, "Superior garden", 65);
+$y = ~poh_add_room_initbutton($y, 17, "Dungeon - Corridor", 70);
+$y = ~poh_add_room_initbutton($y, 18, "Dungeon - Junction", 70);
+$y = ~poh_add_room_initbutton($y, 19, "Dungeon - Stairs", 70);
+$y = ~poh_add_room_initbutton($y, 28, "Portal Nexus", 72);
+$y = ~poh_add_room_initbutton($y, 20, "Treasure room", 75);
+$y = ~poh_add_room_initbutton($y, 27, "Achievement gallery", 80);
+cc_deleteall($scrollbar);
+if ($y > if_getheight($list)) {
+    if_setscrollsize(0, $y, $list);
+} else {
+    if_setscrollsize(0, 0, $list);
+}
+if_setscrollpos(0, 0, $list);
+~scrollbar_vertical($scrollbar, $list, "scrollbar_dragger_v2,3", "scrollbar_dragger_v2,0", "scrollbar_dragger_v2,1", "scrollbar_dragger_v2,2", "scrollbar_v2,0", "scrollbar_v2,1");

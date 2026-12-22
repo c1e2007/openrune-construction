@@ -30,6 +30,22 @@ constructor(
         style: TeleportStyle = TeleportStyle.Standard,
         commit: ProtectedAccess.() -> Boolean = { true },
     ) {
+        castWith(type, style, commit) {
+            telejump(target, type)
+            true
+        }
+    }
+
+    /**
+     * Casts a teleport that lands wherever [arrive] puts the player, such as inside a house that
+     * has to be built first. [arrive] returning false cancels the teleport after the cast.
+     */
+    public suspend fun ProtectedAccess.castWith(
+        type: TeleportType,
+        style: TeleportStyle = TeleportStyle.Standard,
+        commit: ProtectedAccess.() -> Boolean = { true },
+        arrive: ProtectedAccess.() -> Boolean,
+    ) {
         if (!canTeleport(type)) {
             return
         }
@@ -43,7 +59,11 @@ constructor(
             resetSpotanim()
             return
         }
-        telejump(target, type)
+        if (!arrive()) {
+            resetAnim()
+            resetSpotanim()
+            return
+        }
         val end = style.endAnim
         if (end != null) {
             anim(end)

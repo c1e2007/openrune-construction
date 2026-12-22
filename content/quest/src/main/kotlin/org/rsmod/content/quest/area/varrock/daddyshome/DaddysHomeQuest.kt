@@ -11,6 +11,7 @@ import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.script.onOpNpc1
+import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.table.DaddysHomeFurnitureRow
 import org.rsmod.content.quest.manager.ItemRewardDisplay
 import org.rsmod.content.quest.manager.QuestScript
@@ -40,6 +41,13 @@ class DaddysHomeQuest @Inject constructor(private val objRepo: ObjRepository) :
         }
         onOpNpc1(MARLO) { startDialogue(it.npc) { marloDialogue() } }
         onOpNpc1(YARLO) { startDialogue(it.npc) { yarloDialogue() } }
+        // Everyone who has finished Daddy's Home owns a house: Marlo gives one to anyone without.
+        // Accounts that start with every quest complete never meet Marlo, so they get it here.
+        onPlayerLogin {
+            if (quest.isQuestCompleted(player) && player.houseLocation == 0) {
+                player.houseLocation = RIMMINGTON_HOUSE
+            }
+        }
     }
 
     override fun subTitle(): String =
