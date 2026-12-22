@@ -6,6 +6,7 @@ import dev.openrune.types.ItemServerType
 import jakarta.inject.Inject
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.config.refs.params
+import org.rsmod.api.player.hook.HouseTeleportHook
 import org.rsmod.api.player.hook.PlayerTeleportValidator
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.ChatType
@@ -28,6 +29,7 @@ constructor(
     private val spells: MagicSpellRegistry,
     private val teleportValidator: PlayerTeleportValidator,
     private val areaChecker: AreaChecker,
+    private val houseHooks: Set<@JvmSuppressWildcards HouseTeleportHook>,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         for (tablet in TABLETS) {
@@ -38,6 +40,9 @@ constructor(
         }
         // TODO(content): [diary:varrock] Grand Exchange destination and Toggle need the diary.
         onOpHeld3(VARROCK_TABLET) { mes(VARROCK_DIARY_LOCKED) }
+        onOpHeld1(HOUSE_TABLET) { breakHouseTablet(it.type, it.slot, inside = null) }
+        onOpHeld2(HOUSE_TABLET) { breakHouseTablet(it.type, it.slot, inside = true) }
+        onOpHeld3(HOUSE_TABLET) { breakHouseTablet(it.type, it.slot, inside = false) }
         // TODO(content): [diary:kandarin] Seers' Village destination and Toggle need the diary.
         // TODO(content): [diary:ardougne] Yanille destination and Toggle need the diary.
     }
@@ -55,7 +60,39 @@ constructor(
             return
         }
         val centre = spellObj.param(params.spell_telecoord)
+        if (!smash(tablet, slot)) {
+            return
+        }
+        telejump(landingSquare(centre))
+        resetAnim()
+    }
 
+    /**
+     * Breaks a teleport to house tablet. Break follows the house options panel's teleport setting;
+     * [inside] picks a side for the Inside and Outside options.
+     */
+    private suspend fun ProtectedAccess.breakHouseTablet(tablet: ItemServerType, slot: Int, inside: Boolean?) {
+        val house = houseHooks.firstOrNull()
+        val outside = house?.outside(player)
+        if (house == null || outside == null) {
+            mes(NO_HOUSE)
+            return
+        }
+        if (!canTeleport()) {
+            return
+        }
+        val goInside = inside ?: !house.teleportsOutside(player)
+        if (!smash(tablet, slot)) {
+            return
+        }
+        if (!goInside || !house.inside(player)) {
+            telejump(landingSquare(outside))
+        }
+        resetAnim()
+    }
+
+    /** Plays the tablet breaking and takes it. False if the tablet was gone by then. */
+    private suspend fun ProtectedAccess.smash(tablet: ItemServerType, slot: Int): Boolean {
         vars[BUSY] = 1
         player.clearMapFlag()
         anim(BREAK_ANIM, delay = 16)
@@ -65,15 +102,14 @@ constructor(
         if (invDel(inv, type, count = 1, slot = slot).failure) {
             vars[BUSY] = 0
             resetAnim()
-            return
+            return false
         }
         spotanim(ABSORB_SPOTANIM)
         anim(ABSORB_ANIM)
         delay(2)
 
         vars[BUSY] = 0
-        telejump(landingSquare(centre))
-        resetAnim()
+        return true
     }
 
     private fun ProtectedAccess.landingSquare(centre: CoordGrid): CoordGrid =
@@ -91,6 +127,10 @@ constructor(
 
     companion object {
         const val VARROCK_TABLET = "obj.poh_tablet_varrockteleport"
+        const val HOUSE_TABLET = "obj.poh_tablet_teleporttohouse"
+
+        // UNVERIFIED: wording, borrowed from the house teleport spell.
+        const val NO_HOUSE = "You need to purchase a house before you can use this spell."
 
         val NAMED_DESTINATION_TABLETS =
             listOf(

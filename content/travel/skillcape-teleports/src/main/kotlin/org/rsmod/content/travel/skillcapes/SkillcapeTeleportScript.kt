@@ -3,6 +3,7 @@ package org.rsmod.content.travel.skillcapes
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
+import org.rsmod.api.player.hook.HouseTeleportHook
 import org.rsmod.api.player.hook.ItemTeleportCaster
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -18,8 +19,12 @@ import org.rsmod.game.inv.Inventory
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-class SkillcapeTeleportScript @Inject constructor(private val caster: ItemTeleportCaster) :
-    PluginScript() {
+class SkillcapeTeleportScript
+@Inject
+constructor(
+    private val caster: ItemTeleportCaster,
+    private val houseHooks: Set<@JvmSuppressWildcards HouseTeleportHook>,
+) : PluginScript() {
     private val byCape: Map<String, List<SkillcapeTeleportDestinationsRow>> =
         SkillcapeTeleportDestinationsRow.all()
             .flatMap { row -> row.capes.map { RSCM.getReverseMapping(RSCMType.OBJ, it.id) to row } }
@@ -40,19 +45,37 @@ class SkillcapeTeleportScript @Inject constructor(private val caster: ItemTelepo
             val heldSubMenu = rows.filter { it.heldSubop != null }
             if (heldSubMenu.isNotEmpty()) {
                 onOpHeldSubOp(cape) { event ->
-                    heldSubMenu
-                        .firstOrNull { it.heldOp == event.op.slot && it.heldSubop == event.subop }
-                        ?.let { teleport(it, inv, event.slot) }
+                    val row =
+                        heldSubMenu.firstOrNull {
+                            it.heldOp == event.op.slot && it.heldSubop == event.subop
+                        }
+                    when {
+                        row != null -> teleport(row, inv, event.slot)
+                        cape in CONSTRUCTION_CAPES &&
+                            event.op.slot == TELEPORT_OP &&
+                            event.subop == HOME_SUBOP -> houseTeleport()
+                    }
                 }
             }
             val wornSubMenu = rows.filter { it.wornSubop != null }
             if (wornSubMenu.isNotEmpty()) {
                 onOpWornSubOp(cape) { event ->
-                    wornSubMenu
-                        .firstOrNull { it.wornOp == event.op && it.wornSubop == event.subop }
-                        ?.let { teleport(it, player.worn, event.slot) }
+                    val row =
+                        wornSubMenu.firstOrNull { it.wornOp == event.op && it.wornSubop == event.subop }
+                    when {
+                        row != null -> teleport(row, player.worn, event.slot)
+                        cape in CONSTRUCTION_CAPES &&
+                            event.op == TELEPORT_OP &&
+                            event.subop == HOME_SUBOP -> houseTeleport()
+                    }
                 }
             }
+        }
+        // The Construction cape's Tele to POH, and the Home choice of its Teleport menu, go to the
+        // house the way a house teleport does: inside or outside as the house options say.
+        for (cape in CONSTRUCTION_CAPES) {
+            onOpHeld4(cape) { houseTeleport() }
+            onOpWorn4(cape) { houseTeleport() }
         }
     }
 
@@ -109,7 +132,33 @@ class SkillcapeTeleportScript @Inject constructor(private val caster: ItemTelepo
         return false
     }
 
+    private suspend fun ProtectedAccess.houseTeleport() {
+        if (actionDelay > mapClock) {
+            return
+        }
+        if (statBase("stat.construction") < MAX_LEVEL) {
+            mes("You need to have a level of $MAX_LEVEL in that skill.")
+            return
+        }
+        val house = houseHooks.firstOrNull() ?: return
+        val outside = house.outside(player)
+        if (outside == null) {
+            // UNVERIFIED: wording, the same as the house tablets'.
+            mes("You need to purchase a house before you can use this teleport.")
+            return
+        }
+        if (house.teleportsOutside(player)) {
+            with(caster) { cast(TeleportType.Standard, outside) }
+            return
+        }
+        with(caster) { castWith(TeleportType.Standard) { house.inside(player) } }
+    }
+
     private companion object {
         private const val MAX_LEVEL = 99
+        private const val TELEPORT_OP = 3
+        private const val HOME_SUBOP = 0
+        private val CONSTRUCTION_CAPES =
+            setOf("obj.skillcape_construction", "obj.skillcape_construction_trimmed")
     }
 }

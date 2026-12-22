@@ -1,0 +1,1034 @@
+[[varp]]
+id = "varp.poh_inside"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_0"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_4"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_5"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_6"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_7"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_8"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_9"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_10"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_11"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_12"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_13"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_14"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_15"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_16"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_17"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_18"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_19"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_20"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_21"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_22"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_23"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_24"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_25"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_26"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_27"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_28"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_29"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_30"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_31"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_0"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_4"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_5"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_6"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_7"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_8"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_9"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_10"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_11"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_12"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_13"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_14"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_15"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_16"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_17"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_18"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_19"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_20"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_21"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_22"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_23"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_24"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_25"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_26"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_27"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_28"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_29"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_30"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_31"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_32"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_33"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_34"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_35"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_36"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_room_37"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_32"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_33"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_34"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_35"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_36"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_37"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_0"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_4"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_5"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_6"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_7"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_8"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_9"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_10"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_11"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_12"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_13"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_14"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_15"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_16"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_17"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_18"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_19"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_20"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_21"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_22"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_23"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_24"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_25"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_26"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_27"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_28"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_29"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_30"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_31"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_32"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_33"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_34"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_35"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_36"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_furniture_ext_37"
+scope = "Perm"
+transmit = "Never"
+
+# House doors are only ever placed in houses, so the cache build keeps their server types from
+# here. HouseDoorScript answers their ops ahead of these content groups.
+[[object]]
+id = "loc.village_door_l"
+inherit = "loc.village_door_l"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.village_door_l_open"
+
+[[object]]
+id = "loc.village_door_l_open"
+inherit = "loc.village_door_l_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.village_door_l"
+
+[[object]]
+id = "loc.village_door_r"
+inherit = "loc.village_door_r"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.village_door_r_open"
+
+[[object]]
+id = "loc.village_door_r_open"
+inherit = "loc.village_door_r_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.village_door_r"
+
+[[object]]
+id = "loc.desert_door_l"
+inherit = "loc.desert_door_l"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.desert_door_l_open"
+
+[[object]]
+id = "loc.desert_door_l_open"
+inherit = "loc.desert_door_l_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.desert_door_l"
+
+[[object]]
+id = "loc.desert_door_r"
+inherit = "loc.desert_door_r"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.desert_door_r_open"
+
+[[object]]
+id = "loc.desert_door_r_open"
+inherit = "loc.desert_door_r_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.desert_door_r"
+
+[[object]]
+id = "loc.rellekka_poh_doubledoor"
+inherit = "loc.rellekka_poh_doubledoor"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.rellekka_poh_doubledoor_open"
+
+[[object]]
+id = "loc.rellekka_poh_doubledoor_open"
+inherit = "loc.rellekka_poh_doubledoor_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.rellekka_poh_doubledoor"
+
+[[object]]
+id = "loc.rellekka_poh_doubledoorl"
+inherit = "loc.rellekka_poh_doubledoorl"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.rellekka_poh_doubledoorl_open"
+
+[[object]]
+id = "loc.rellekka_poh_doubledoorl_open"
+inherit = "loc.rellekka_poh_doubledoorl_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.rellekka_poh_doubledoorl"
+
+[[object]]
+id = "loc.timberwall_door"
+inherit = "loc.timberwall_door"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.timberwall_door_open"
+
+[[object]]
+id = "loc.timberwall_door_open"
+inherit = "loc.timberwall_door_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.timberwall_door"
+
+[[object]]
+id = "loc.timberwall_doorl"
+inherit = "loc.timberwall_doorl"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.timberwall_doorl_open"
+
+[[object]]
+id = "loc.timberwall_doorl_open"
+inherit = "loc.timberwall_doorl_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.timberwall_doorl"
+
+[[object]]
+id = "loc.yanille_poh_double_door"
+inherit = "loc.yanille_poh_double_door"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.yanille_poh_double_door_open"
+
+[[object]]
+id = "loc.yanille_poh_double_door_open"
+inherit = "loc.yanille_poh_double_door_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.yanille_poh_double_door"
+
+[[object]]
+id = "loc.yanille_poh_double_doorl"
+inherit = "loc.yanille_poh_double_doorl"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.yanille_poh_double_doorl_open"
+
+[[object]]
+id = "loc.yanille_poh_double_doorl_open"
+inherit = "loc.yanille_poh_double_doorl_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.yanille_poh_double_doorl"
+
+[[object]]
+id = "loc.canifis_poh_doubledoor"
+inherit = "loc.canifis_poh_doubledoor"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.canifis_poh_doubledoor_open"
+
+[[object]]
+id = "loc.canifis_poh_doubledoor_open"
+inherit = "loc.canifis_poh_doubledoor_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.canifis_poh_doubledoor"
+
+[[object]]
+id = "loc.canifis_poh_doubledoorl"
+inherit = "loc.canifis_poh_doubledoorl"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.canifis_poh_doubledoorl_open"
+
+[[object]]
+id = "loc.canifis_poh_doubledoorl_open"
+inherit = "loc.canifis_poh_doubledoorl_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.canifis_poh_doubledoorl"
+
+[[object]]
+id = "loc.civitas_poh_door_l"
+inherit = "loc.civitas_poh_door_l"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.civitas_poh_door_l_open"
+
+[[object]]
+id = "loc.civitas_poh_door_l_open"
+inherit = "loc.civitas_poh_door_l_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.civitas_poh_door_l"
+
+[[object]]
+id = "loc.civitas_poh_door_r"
+inherit = "loc.civitas_poh_door_r"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.civitas_poh_door_r_open"
+
+[[object]]
+id = "loc.civitas_poh_door_r_open"
+inherit = "loc.civitas_poh_door_r_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.civitas_poh_door_r"
+
+[[object]]
+id = "loc.poh_stove_1"
+inherit = "loc.poh_stove_1"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_2"
+inherit = "loc.poh_stove_2"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_3"
+inherit = "loc.poh_stove_3"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_4"
+inherit = "loc.poh_stove_4"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_5"
+inherit = "loc.poh_stove_5"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_6"
+inherit = "loc.poh_stove_6"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_7"
+inherit = "loc.poh_stove_7"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_4_pot"
+inherit = "loc.poh_stove_4_pot"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_5_pot"
+inherit = "loc.poh_stove_5_pot"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_6_pot"
+inherit = "loc.poh_stove_6_pot"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_stove_7_pot"
+inherit = "loc.poh_stove_7_pot"
+contentGroup = "content.cooking_range_standard"
+
+[[object]]
+id = "loc.poh_sink_1"
+inherit = "loc.poh_sink_1"
+contentGroup = "content.water_source_pump"
+
+[[object]]
+id = "loc.poh_sink_2"
+inherit = "loc.poh_sink_2"
+contentGroup = "content.water_source_pump"
+
+[[object]]
+id = "loc.poh_sink_3"
+inherit = "loc.poh_sink_3"
+contentGroup = "content.water_source"
+
+[[object]]
+id = "loc.poh_sink_4"
+inherit = "loc.poh_sink_4"
+contentGroup = "content.water_source"
+
+# Dungeon doors open and close like other double doors.
+[[object]]
+id = "loc.poh_dungeon_ldoor_oak"
+inherit = "loc.poh_dungeon_ldoor_oak"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_oak_open"
+
+[[object]]
+id = "loc.poh_dungeon_ldoor_oak_open"
+inherit = "loc.poh_dungeon_ldoor_oak_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_oak"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_oak"
+inherit = "loc.poh_dungeon_rdoor_oak"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_oak_open"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_oak_open"
+inherit = "loc.poh_dungeon_rdoor_oak_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_oak"
+
+[[object]]
+id = "loc.poh_dungeon_ldoor_steel"
+inherit = "loc.poh_dungeon_ldoor_steel"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_steel_open"
+
+[[object]]
+id = "loc.poh_dungeon_ldoor_steel_open"
+inherit = "loc.poh_dungeon_ldoor_steel_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_steel"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_steel"
+inherit = "loc.poh_dungeon_rdoor_steel"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_steel_open"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_steel_open"
+inherit = "loc.poh_dungeon_rdoor_steel_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_steel"
+
+[[object]]
+id = "loc.poh_dungeon_ldoor_marble"
+inherit = "loc.poh_dungeon_ldoor_marble"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_marble_open"
+
+[[object]]
+id = "loc.poh_dungeon_ldoor_marble_open"
+inherit = "loc.poh_dungeon_ldoor_marble_open"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_ldoor_marble"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_marble"
+inherit = "loc.poh_dungeon_rdoor_marble"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_marble_open"
+
+[[object]]
+id = "loc.poh_dungeon_rdoor_marble_open"
+inherit = "loc.poh_dungeon_rdoor_marble_open"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.poh_dungeon_rdoor_marble"
+
+[[varp]]
+id = "varp.poh_treasure"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.poh_treasure_time"
+scope = "Perm"
+transmit = "Never"
+
+[[inventory]]
+isServerOnly = true
+id = "inv.poh_costumes"
+inherit = "inv.poh_costumes"
+scope = "Perm"
+stack = "Always"
+protect = false
+
+[[inventory]]
+isServerOnly = true
+id = "inv.poh_menagerie_pets"
+inherit = "inv.poh_menagerie_pets"
+scope = "Perm"
+stack = "Never"
+protect = false
+
+[[varp]]
+id = "varp.prayer20"
+scope = "Perm"
+
+[[varp]]
+id = "varp.menagerie_contents2"
+scope = "Perm"
+
+[[varp]]
+id = "varp.menagerie_contents3"
+scope = "Perm"
+
+[[varp]]
+id = "varp.slayer_killerwatt_var"
+scope = "Perm"
+
+[[varp]]
+id = "varp.poh_prize_chest"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.mahogany_contract"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.mahogany_points"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.mahogany_contracts"
+scope = "Perm"
+transmit = "Never"
